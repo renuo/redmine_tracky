@@ -7,7 +7,7 @@ pkgs.mkShell {
 
     pkgs.ruby_2_7
     pkgs.nodePackages.yarn
-    pkgs.nodejs
+    pkgs.nodejs_24
     pkgs.rake
   ];
 }
