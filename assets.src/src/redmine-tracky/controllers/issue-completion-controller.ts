@@ -5,7 +5,7 @@ import ListController from '@controllers/list-controller'
 // https://github.com/redmine/redmine/blob/4.2-stable/public/javascripts/application.js#L637-L648
 declare function observeAutocompleteField(
   id: string,
-  selector: Function,
+  url: string,
   options: { select: Function },
 ): any
 
@@ -16,6 +16,8 @@ export default class extends Controller {
   static targets = ['input', 'listAnchor']
   static values = { update: Boolean }
 
+  private observedInput?: HTMLInputElement
+
   connect() {
     this.listenForInput()
     this.fetchIssuesFromURL()
@@ -23,16 +25,13 @@ export default class extends Controller {
 
   private listenForInput() {
     this.cleanup()
+
+    if (this.observedInput === this.inputTarget) return
+    this.observedInput = this.inputTarget
+
     observeAutocompleteField(
       this.inputTarget.id,
-      function (request: any, callback: any) {
-        const url = window.RedmineTracky.issueCompletionPath
-        const data = { term: request.term, scope: 'all' }
-
-        $.get(url, data, null, 'json')
-          .done((data: CompletionResult[]) => callback(data))
-          .fail(() => callback([]))
-      },
+      `${window.RedmineTracky.issueCompletionPath}?scope=all`,
       {
         select: (_event: Event, item: { item: CompletionResult }) => {
           this.addIssue(item)
