@@ -2,7 +2,7 @@ import { Controller } from '@hotwired/stimulus'
 import { CompletionResult } from '@interfaces/completion-result'
 import ListController from '@controllers/list-controller'
 
-// https://github.com/redmine/redmine/blob/4.2-stable/public/javascripts/application.js#L637-L648
+// https://github.com/redmine/redmine/blob/467937a6ca2966da803ae5646fa228a7db08f440/app/assets/javascripts/application-legacy.js#L768-L799
 declare function observeAutocompleteField(
   id: string,
   url: string,

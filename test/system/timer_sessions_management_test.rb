@@ -62,9 +62,7 @@ class TimerSessionsManagementTest < ApplicationSystemTestCase
     within '.edit-modal' do
       assert_selector 'tr.issue-container', count: 1
       fill_in 'timer_session_update_issue_id', with: issue.subject
-      sleep(1)
-      find('#timer_session_update_issue_id').send_keys(:arrow_down)
-      find('#timer_session_update_issue_id').send_keys(:enter)
+      select_issue_suggestion('timer_session_update_issue_id', issue)
       assert_selector "tr.issue-container[data-issue-id='#{issue.id}']"
       assert_selector 'tr.issue-container', count: 2
     end
