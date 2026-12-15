@@ -54,14 +54,10 @@ class TimerManagementTest < ApplicationSystemTestCase
     time_in_user_time_zone = User.current.convert_time_to_user_timezone(Time.zone.now)
 
     fill_in 'timer_session[issue_id]', with: Issue.first.subject
-    sleep(1)
-    find('#timer_session_issue_id').send_keys(:arrow_down)
-    find('#timer_session_issue_id').send_keys(:tab)
+    select_issue_suggestion('timer_session_issue_id', Issue.first)
 
     fill_in 'timer_session[issue_id]', with: Issue.second.subject
-    sleep(1)
-    find('#timer_session_issue_id').send_keys(:arrow_down)
-    find('#timer_session_issue_id').send_keys(:tab)
+    select_issue_suggestion('timer_session_issue_id', Issue.second)
 
     fill_in 'timer_session_timer_start',
             with: time_in_user_time_zone.strftime(I18n.t('timer_sessions.formats.datetime_format'))
@@ -155,9 +151,7 @@ class TimerManagementTest < ApplicationSystemTestCase
     assert has_content?(I18n.t('timer_sessions.timer.stop'))
 
     fill_in 'timer_session[issue_id]', with: Issue.first.subject
-    sleep(1)
-    find('#timer_session_issue_id').send_keys(:arrow_down)
-    find('#timer_session_issue_id').send_keys(:tab)
+    select_issue_suggestion('timer_session_issue_id', Issue.first)
 
     find('[data-name="timer-stop"]', wait: 5).click
 

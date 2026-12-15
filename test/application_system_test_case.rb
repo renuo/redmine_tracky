@@ -33,6 +33,12 @@ def login_user(login, password)
   assert_current_path '/my/page', ignore_query: true
 end
 
+def select_issue_suggestion(field_id, issue)
+  page.document.assert_selector('.ui-autocomplete li, .autocomplete-listbox li', text: issue.subject)
+  find("##{field_id}").send_keys(:arrow_down)
+  find("##{field_id}").send_keys(:enter)
+end
+
 Minitest.after_run do
   ENV['TZ'] = ENV.fetch('_ORIGINAL_TZ', nil)
   ENV['_ORIGINAL_TZ'] = nil

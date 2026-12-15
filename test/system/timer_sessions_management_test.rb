@@ -56,6 +56,18 @@ class TimerSessionsManagementTest < ApplicationSystemTestCase
     assert_equal 'Working on stuff', @timer_sessions.last.reload.comments
   end
 
+  test 'edit - adds a selected issue once' do
+    issue = Issue.open.visible.where.not(id: @timer_sessions.flat_map(&:issue_ids)).first
+    find('[data-timer-session-edit-button]', match: :first).click
+    within '.edit-modal' do
+      assert_selector 'tr.issue-container', count: 1
+      fill_in 'timer_session_update_issue_id', with: issue.subject
+      select_issue_suggestion('timer_session_update_issue_id', issue)
+      assert_selector "tr.issue-container[data-issue-id='#{issue.id}']"
+      assert_selector 'tr.issue-container', count: 2
+    end
+  end
+
   test 'continue' do
     assert_equal 3, TimerSession.count
     find('[data-timer-session-continue-button]', match: :first).click
