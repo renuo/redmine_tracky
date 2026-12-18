@@ -154,6 +154,18 @@ class TimerManagementTest < ApplicationSystemTestCase
     assert_text Issue.second.subject
   end
 
+  test 'loading timer with issues from url shows markup in subject and project name as text' do
+    issue = Issue.first
+    issue.update_column(:subject, '<img src="x" onerror="window.trackyXss = true">')
+    issue.project.update_column(:name, '<b>Evil</b> project')
+
+    visit timer_sessions_path(issue_ids: [issue.id])
+
+    assert_text '<img src="x" onerror="window.trackyXss = true">'
+    assert_text "<b>Evil</b> project - #{issue.id}:"
+    assert_nil evaluate_script('window.trackyXss')
+  end
+
   test 'loading timer with empty issues from url' do
     visit timer_sessions_path(issue_ids: [])
 

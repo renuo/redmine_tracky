@@ -132,11 +132,11 @@ class ListController extends Controller {
     const input = issue.querySelector('input')
 
     link.href = `/issues/${item.id}`
-    link.innerHTML = `${item.project} - ${item.id}: `
+    link.textContent = `${item.project} - ${item.id}: `
     input.id = `timer_session_issue_id_${item.id}`
     input.value = item.id.toString()
     issue.querySelector('tr').setAttribute('data-issue-id', item.id.toString())
-    issue.querySelector('[data-issue-subject]').innerHTML = item.subject
+    issue.querySelector('[data-issue-subject]').textContent = item.subject
 
     return issue
   }
